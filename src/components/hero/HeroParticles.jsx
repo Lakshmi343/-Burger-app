@@ -2,20 +2,19 @@ import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 
 const HeroParticles = () => {
-  // Generate random particles
   const particles = useMemo(() => {
     return Array.from({ length: 30 }).map((_, i) => {
       const type = Math.random() > 0.5 ? 'seed' : 'crumb';
       const size = type === 'seed' ? Math.random() * 4 + 4 : Math.random() * 8 + 2;
       return {
         id: i,
-        x: Math.random() * 100, // percentage
-        yOffset: Math.random() * 100, // random start y
-        duration: Math.random() * 20 + 15, // 15 to 35 seconds
-        delay: Math.random() * -20, // Start at different times
+        x: Math.random() * 100, 
+        yOffset: Math.random() * 100,
+        duration: Math.random() * 20 + 15, 
+        delay: Math.random() * -20, 
         opacity: Math.random() * 0.5 + 0.1,
         scale: Math.random() * 0.8 + 0.4,
-        blur: Math.random() * 3, // For depth
+        blur: Math.random() * 3, 
         rotation: Math.random() * 360,
         type
       };

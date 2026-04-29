@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import HeroParticles from '../components/hero/HeroParticles';
 import BurgerCard from '../components/ui/BurgerCard';
 import { PRODUCTS } from '../data/products';
@@ -8,21 +8,27 @@ import Contact from './Contact';
 import { Link } from 'react-router-dom';
 
 const Home = () => {
+  const { scrollY } = useScroll();
+  const videoScale = useTransform(scrollY, [0, 800], [1.05, 1.25]);
+  const videoOpacity = useTransform(scrollY, [0, 800], [1, 0.2]);
+
   return (
     <div className="min-h-screen bg-[#121212]">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         
         {/* Cinematic Video Background */}
-        <div className="absolute inset-0 w-full h-full z-0">
+        <motion.div 
+          className="absolute inset-0 w-full h-full z-0 origin-center"
+          style={{ scale: videoScale, opacity: videoOpacity }}
+        >
           <video 
             autoPlay 
             loop 
             muted 
             playsInline 
             poster="/assets/poster.png"
-            className="absolute inset-0 w-full h-full object-cover scale-105"
-            // We apply a slight scale-105 to allow for a subtle parallax/ken-burns effect if desired
+            className="absolute inset-0 w-full h-full object-cover"
           >
             {/* Note: User must provide this video file in public/assets/ */}
             <source src="/assets/burger-video.mp4" type="video/mp4" />
@@ -30,7 +36,7 @@ const Home = () => {
           {/* Dark Overlay for Text Readability */}
           <div className="absolute inset-0 bg-black/50 z-10"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent z-10"></div>
-        </div>
+        </motion.div>
 
         {/* Optional 2D Particles Overlay */}
         <div className="absolute inset-0 z-15 pointer-events-none">

@@ -124,9 +124,9 @@ const About = () => {
             </motion.p>
           </motion.div>
 
-          {/* Right Side: Image Animation */}
+        
           <div className="relative">
-            {/* Radial Glow behind image */}
+ 
             <motion.div 
               className="absolute inset-0 bg-burger-orange/20 blur-[100px] rounded-full z-0"
               animate={{ 
@@ -165,14 +165,16 @@ const About = () => {
                 {/* Floating Particles Overlay */}
                 <FloatingParticles />
 
-                <motion.img 
-                  src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" 
-                  alt="Making burgers" 
+                <motion.video 
+                  src="/assets/burger-video.mp4" 
+                  autoPlay 
+                  loop 
+                  muted 
+                  playsInline
                   className="w-full h-full object-cover"
                 />
                 
-                {/* Overlay gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+              
               </motion.div>
             </motion.div>
           </div>

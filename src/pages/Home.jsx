@@ -6,6 +6,7 @@ import { PRODUCTS } from '../data/products';
 import About from './About';
 import Contact from './Contact';
 import { Link } from 'react-router-dom';
+import buger2Video from '../assets/buger2.mp4';
 
 const Home = () => {
   const { scrollY } = useScroll();
@@ -30,8 +31,8 @@ const Home = () => {
             poster="/assets/poster.png"
             className="absolute inset-0 w-full h-full object-cover"
           >
-            {/* Note: User must provide this video file in public/assets/ */}
-            <source src="/assets/burger-video.mp4" type="video/mp4" />
+            {/* Note: Imported correctly from src/assets */}
+            <source src={buger2Video} type="video/mp4" />
           </video>
           {/* Dark Overlay for Text Readability */}
           <div className="absolute inset-0 bg-black/50 z-10"></div>

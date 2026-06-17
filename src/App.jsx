@@ -1,32 +1,73 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navbar from './components/layout/Navbar';
-import Home from './pages/Home';
-import Menu from './pages/Menu';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import Cart from './pages/Cart';
-import { CartProvider } from './context/CartContext';
-import FloatingParticles from './components/ui/FloatingParticles';
+import { useState, useEffect } from 'react';
+import Lenis from 'lenis';
+import { AnimatePresence } from 'framer-motion';
+
+import Navbar from './components/Layout/Navbar';
+import Footer from './components/Layout/Footer';
+import HeroSection from './components/Sections/HeroSection';
+import FeaturedMenu from './components/Sections/FeaturedMenu';
+import OurStory from './components/Sections/OurStory';
+import Statistics from './components/Sections/Statistics';
+import Testimonials from './components/Sections/Testimonials';
+import MenuExpansionModal from './components/Sections/MenuExpansionModal';
+
+import './index.css';
 
 function App() {
+  const [selectedItem, setSelectedItem] = useState(null);
+
+  useEffect(() => {
+    // Initialize Lenis for smooth scrolling
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      direction: 'vertical',
+      gestureDirection: 'vertical',
+      smooth: true,
+      mouseMultiplier: 1,
+      smoothTouch: false,
+      touchMultiplier: 2,
+      infinite: false,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    // Stop Lenis when modal is open to prevent background scrolling
+    if (selectedItem) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+
+    return () => {
+      lenis.destroy();
+    };
+  }, [selectedItem]);
+
   return (
-    <CartProvider>
-      <Router>
-        <div className="min-h-screen bg-[#121212] text-white font-sans selection:bg-burger-orange selection:text-white relative">
-          <FloatingParticles />
-          <Navbar />
-          
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/menu" element={<Menu />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/cart" element={<Cart />} />
-          </Routes>
-        </div>
-      </Router>
-    </CartProvider>
+    <>
+      <Navbar />
+      
+      <main>
+        <HeroSection />
+        <FeaturedMenu onCardClick={setSelectedItem} />
+        <OurStory />
+        <Statistics />
+        <Testimonials />
+      </main>
+      
+      <Footer />
+
+      <MenuExpansionModal 
+        selectedItem={selectedItem} 
+        onClose={() => setSelectedItem(null)} 
+      />
+    </>
   );
 }
 
